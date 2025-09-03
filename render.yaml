@@ -1,0 +1,15 @@
+services:
+  - type: worker
+    name: discord-bot
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python discord_bot.py
+    envVars:
+      - key: DISCORD_TOKEN
+        sync: false
+      - key: EMBED_CHANNEL_ID
+        sync: false
+      - key: BACKUP_REQUESTS_CHANNEL_ID
+        sync: false
+      - key: BACKUP_ROLE_ID
+        sync: false
